@@ -1,0 +1,22 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that renders the MarketingPage component.",
+  "frontend/src/components/marketing/MarketingPage.tsx": "Main page layout component that composes all marketing sections (Navbar, Hero, About, Flavours, Ingredients, Moments, Gallery, Reviews, Quality, Contact, Footer) in order.",
+  "frontend/src/components/marketing/Navbar.tsx": "Sticky navigation header with brand logo, menu links, scroll-based blur effect, active section highlighting, and mobile responsive menu.",
+  "frontend/src/components/marketing/sections/HeroSection.tsx": "Full-viewport hero section with background image, bottle product shot, headline text, CTAs, and animated floating bubble effects.",
+  "frontend/src/components/marketing/sections/AboutSection.tsx": "About section featuring two product images (bottle close-up and pour), descriptive text, and key feature badges.",
+  "frontend/src/components/marketing/sections/FlavoursSection.tsx": "Flavours showcase with continuous right-to-left marquee slider displaying four flavour cards with overlaid names and descriptions.",
+  "frontend/src/components/marketing/sections/IngredientsSection.tsx": "Ingredients section with water/salt-lemon imagery, ingredient list, and emphasized tagline.",
+  "frontend/src/components/marketing/sections/MomentsSection.tsx": "Refreshment moments section with three image cards featuring overlay slogans (Beat the Heat, Chill Instantly, Refresh Your Mood).",
+  "frontend/src/components/marketing/sections/GallerySection.tsx": "Image-dominant gallery section with continuous RTL marquee slider and supporting text.",
+  "frontend/src/components/marketing/sections/ReviewsSection.tsx": "Customer reviews section displaying three testimonial cards with star ratings.",
+  "frontend/src/components/marketing/sections/QualityTrustSection.tsx": "Quality and trust section with manufacturing image and three trust point badges with icons.",
+  "frontend/src/components/marketing/sections/ContactSection.tsx": "Contact section with business copy, contact detail placeholders (address, phone, email), and prominent CTA button.",
+  "frontend/src/components/marketing/Footer.tsx": "Three-column footer with brand logo/tagline, quick links, legal links, social media icons, copyright, and Caffeine attribution.",
+  "frontend/src/components/marketing/MarqueeRtl.tsx": "Reusable right-to-left continuous marquee component with speed control and reduced-motion support.",
+  "frontend/src/hooks/useScrollSpy.ts": "Custom hook using IntersectionObserver to track which section is currently visible for navbar active link highlighting.",
+  "frontend/src/hooks/usePrefersReducedMotion.ts": "Custom hook to detect user's reduced-motion preference for accessibility.",
+  "frontend/src/index.css": "Global styles with OKLCH color system, brand colors (fresh green and lemon yellow), Poppins/Montserrat typography, animations (fade-in, marquee-rtl, floating bubbles), and reduced-motion support.",
+  "frontend/index.html": "HTML entry point with Poppins and Montserrat font imports from Google Fonts and meta tags.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with brand colors, custom animations (fade-in, marquee-rtl, float), Poppins/Montserrat font families, and soft shadow utilities.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as no backend queries are needed for this static marketing site."
+}

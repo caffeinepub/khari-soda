@@ -1,0 +1,446 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Khari Soda image-forward single-page marketing site (RTL marquees + subtle animations)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a single-page responsive marketing layout with all required sections and navbar anchor navigation.",
+      "acceptanceCriteria": [
+        "All listed sections exist on one page and are reachable via navbar anchor links.",
+        "Layout is responsive for mobile, tablet, and desktop without horizontal overflow.",
+        "Section headings and copy appear in English exactly or very close to the provided text (allowing minor formatting adjustments)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page composition that renders all required sections in order and assigns stable anchor IDs for: Home, About, Flavours, Ingredients, Gallery, Moments, Reviews, Contact."
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "create",
+          "description": "Add a page-level component that lays out the full section structure (Hero, About, Flavours, Ingredients, Moments, Gallery, Reviews, Quality & Trust, Contact/CTA, Footer) with responsive spacing and container rules."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/index.ts",
+          "operation": "create",
+          "description": "Export all section components from a single barrel to keep App wiring clean and ensure no section becomes orphaned."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement a sticky, blurred, semi-transparent navbar with scroll-based active link highlighting and brand mark sizing.",
+      "acceptanceCriteria": [
+        "Navbar remains visible while scrolling (sticky).",
+        "On scroll, the navbar shows a blur/backdrop effect and maintains semi-transparency.",
+        "Active section link is visually highlighted based on scroll position.",
+        "Logo/icon is visually larger than the nav link text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/Navbar.tsx",
+          "operation": "create",
+          "description": "Implement the sticky header (brand left, links right) with semi-transparent background, blur-on-scroll styling, and active link styles; include the bottle brand icon image and brand name. Verify the component's usage instructions before implementing (shadcn-ui Buttons/utility classes if used)."
+        },
+        {
+          "path": "frontend/src/hooks/useScrollSpy.ts",
+          "operation": "create",
+          "description": "Add an IntersectionObserver-based scrollspy hook to map visible section IDs to the active navbar link (supports anchor navigation and highlighting)."
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "modify",
+          "description": "Wire the Navbar into the top of the one-page layout and ensure section IDs match the navbar anchor hrefs."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build the full-viewport hero with dominant imagery, readable overlay text/CTAs, and subtle animated bubble/fizz effects.",
+      "acceptanceCriteria": [
+        "Hero occupies at least one full viewport height on desktop.",
+        "Headline and CTAs are visible and readable over the imagery.",
+        "Bubble/fizz effects animate subtly without harming performance (no jarring motion).",
+        "Hero buttons scroll to the Flavours and Gallery sections respectively."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create the Hero section using frontend/public/assets/generated/hero-background.dim_1920x1080.png and frontend/public/assets/generated/bottle-hero.dim_1400x1800.png with a ~65/35 image/text split on desktop, overlay headline “Pure Fizz. Timeless Refreshment.”, supporting paragraph, and CTA buttons that scroll to Flavours and Gallery. Verify the component's usage instructions before implementing (shadcn-ui Button if used)."
+        },
+        {
+          "path": "frontend/src/hooks/usePrefersReducedMotion.ts",
+          "operation": "create",
+          "description": "Add a small hook to detect reduced-motion preference and allow disabling/softening bubble and marquee animations for accessibility."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global utility classes/animations needed for subtle bubble/fizz floating effects (respecting reduced motion) and ensure no horizontal overflow from positioned elements."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement the About section with two distinct visuals and key points in an image-forward responsive layout.",
+      "acceptanceCriteria": [
+        "Two distinct images are displayed in the About section.",
+        "Key points are displayed as a short list or feature chips/cards.",
+        "Section maintains the intended image-forward ratio on desktop and stacks cleanly on mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/AboutSection.tsx",
+          "operation": "create",
+          "description": "Create the About section with ~55/45 image/text layout, showing frontend/public/assets/generated/bottle-closeup.dim_1600x1000.png and frontend/public/assets/generated/soda-pour.dim_1600x1000.png, the provided paragraph copy, and key points (Traditional Indian soda, Instant refreshment, Crisp and fizzy taste) as chips/cards. Verify the component's usage instructions before implementing (shadcn-ui Card/Badge if used)."
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "modify",
+          "description": "Wire AboutSection into the page in the correct order and ensure its anchor ID matches the navbar."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create a continuous, seamless, right-to-left marquee-style Flavours image card slider with overlaid labels.",
+      "acceptanceCriteria": [
+        "Slider moves continuously from right to left without requiring user input.",
+        "Slider loops seamlessly (no visible jump at the loop point).",
+        "Each flavour card includes an image with overlaid flavour name/slogan text.",
+        "Content remains readable and accessible on mobile (cards wrap/scale appropriately)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+          "operation": "create",
+          "description": "Implement the Flavours section with a continuous RTL marquee slider displaying image cards for Lemon Soda, Plain Soda, Masala Soda, Classic Khari using frontend/public/assets/generated/flavour-lemon.dim_800x1000.png, flavour-plain.dim_800x1000.png, flavour-masala.dim_800x1000.png, flavour-classic.dim_800x1000.png; overlay each card with name and provided short description."
+        },
+        {
+          "path": "frontend/src/components/marketing/MarqueeRtl.tsx",
+          "operation": "create",
+          "description": "Create a reusable RTL marquee component that duplicates its children for seamless looping and supports speed control and reduced-motion handling."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add CSS keyframes/classes for continuous RTL marquee movement and ensure the loop is seamless (no gap/jump); include reduced-motion fallback behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement Ingredients & Purity with supporting visuals, ingredients list, and emphasized tagline.",
+      "acceptanceCriteria": [
+        "Ingredients list is clearly presented as bullets/cards.",
+        "Tagline is visually emphasized (typography/weight) while staying consistent with the site style.",
+        "Section includes at least one water-themed and one salt/lemon-themed visual."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/IngredientsSection.tsx",
+          "operation": "create",
+          "description": "Create the Ingredients & Purity section using frontend/public/assets/generated/water-splash.dim_1600x900.png and frontend/public/assets/generated/salt-lemon.dim_1600x900.png, the provided paragraph, ingredient list (Carbonated Water, Salt, Approved Flavouring Agents), and emphasized tagline “Simple Ingredients. Powerful Refreshment.”"
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "modify",
+          "description": "Wire IngredientsSection into the page and ensure the section ID matches the navbar anchor."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build the Refreshment Moments section with outdoor imagery and multiple overlay slogans.",
+      "acceptanceCriteria": [
+        "At least three overlay slogans appear on top of section images.",
+        "Overlays remain legible across breakpoints (contrast/gradient overlay as needed).",
+        "Section copy is displayed and does not exceed a concise paragraph feel."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/MomentsSection.tsx",
+          "operation": "create",
+          "description": "Create the Moments section using frontend/public/assets/generated/sunny-heat.dim_1600x900.png and frontend/public/assets/generated/outdoor-enjoyment.dim_1600x900.png with image overlays reading “Beat the Heat”, “Chill Instantly”, “Refresh Your Mood”, ensuring legibility via gradient/contrast overlays."
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "modify",
+          "description": "Wire MomentsSection into the page in the required sequence with correct anchor ID."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create an image-dominant Gallery section with a continuous RTL marquee slider and supporting line.",
+      "acceptanceCriteria": [
+        "Gallery slider moves continuously right-to-left and loops seamlessly.",
+        "Gallery is clearly more image-forward than text.",
+        "Short supporting text is present and not visually dominant."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/GallerySection.tsx",
+          "operation": "create",
+          "description": "Implement the Gallery section with ~80/20 image/text balance, a continuous RTL marquee slider using frontend/public/assets/generated/gallery-01.dim_1200x800.png, gallery-02.dim_1200x800.png, gallery-03.dim_1200x800.png, plus the supporting line “A visual journey showcasing the freshness and appeal of Khari Soda.”"
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "modify",
+          "description": "Wire GallerySection into the page and ensure Hero CTA scroll targets this section correctly."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement the Customer Experiences (Reviews) section with provided quotes and a supporting visual element.",
+      "acceptanceCriteria": [
+        "All three quotes appear and are readable.",
+        "Section includes at least one supporting visual element (photo/illustration/background).",
+        "Typography is consistent with the global style guide."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/ReviewsSection.tsx",
+          "operation": "create",
+          "description": "Create the Reviews section with ~55/45 image/text balance, include all three customer quotes, and add a supporting visual/background element consistent with the brand’s summer refreshment style (using existing generated assets where appropriate). Verify the component's usage instructions before implementing (shadcn-ui Card if used)."
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "modify",
+          "description": "Wire ReviewsSection into the page with correct anchor ID for navbar scroll."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement Quality & Trust section with manufacturing visual and icon/badge trust points.",
+      "acceptanceCriteria": [
+        "Trust points are displayed as a visually distinct set (badges/cards) with icons.",
+        "Section contains at least one manufacturing/quality-themed visual.",
+        "Layout remains clean and modern across breakpoints."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/QualityTrustSection.tsx",
+          "operation": "create",
+          "description": "Create Quality & Trust section using frontend/public/assets/generated/quality-manufacturing.dim_1600x900.png and icon badges from frontend/public/assets/generated/icon-quality-checked.dim_256x256.png, icon-hygienic.dim_256x256.png, icon-trusted-local.dim_256x256.png for the trust points list."
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "modify",
+          "description": "Wire QualityTrustSection into the page in the correct order."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement Contact & CTA section with distribution copy, contact placeholders, and prominent CTA button.",
+      "acceptanceCriteria": [
+        "Contact section includes the text, three contact detail fields (as static placeholders), and the CTA button.",
+        "CTA button is styled per the design guide (rounded, soft shadow).",
+        "Section is responsive and readable with the intended 50/50 balance on larger screens."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/ContactSection.tsx",
+          "operation": "create",
+          "description": "Create Contact/CTA section with provided business/distribution copy, static placeholders for Address/Phone/Email, and a prominent button labeled “Bring Refreshment to Your Area”. Verify the component's usage instructions before implementing (shadcn-ui Button/Input-like styling if used)."
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "modify",
+          "description": "Wire ContactSection into the page and ensure navbar scroll anchor points to it."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement a three-column responsive footer with tagline, quick links, legal links, social icons, and copyright line.",
+      "acceptanceCriteria": [
+        "Footer contains all specified columns and items.",
+        "Footer collapses to a vertical layout on mobile without losing content.",
+        "Copyright line is visible at the bottom."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/Footer.tsx",
+          "operation": "create",
+          "description": "Create Footer with 3 columns: (1) logo + tagline “Traditional Fizz for Modern Taste”, (2) quick links + Privacy Policy + Terms & Conditions, (3) social media icons; include bottom line “© 2026 Khari Soda. All Rights Reserved.” and use frontend/public/assets/generated/brand-bottle-icon.dim_256x256.png for brand mark."
+        },
+        {
+          "path": "frontend/src/components/marketing/MarketingPage.tsx",
+          "operation": "modify",
+          "description": "Wire Footer into the bottom of the one-page layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Apply brand design system: green/yellow palette, Poppins/Montserrat, rounded shadowed buttons, smooth fades, and marquee animations.",
+      "acceptanceCriteria": [
+        "Fresh green is the dominant brand color and lemon yellow is used as an accent (buttons/highlights).",
+        "Typography uses Poppins and/or Montserrat (loaded and applied sitewide).",
+        "Buttons are consistently rounded with subtle shadow.",
+        "Section entrances and key UI elements use subtle fade/scroll animations (not excessive)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Load Poppins and/or Montserrat via standard font loading in the document head and ensure the document remains English-language oriented."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with brand-appropriate color tokens (fresh green primary, lemon yellow accent) and add keyframes/animations for marquee RTL and subtle fades."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Set global font-family to Poppins/Montserrat, define CSS variables consistent with Tailwind tokens, enable smooth scrolling, and add subtle fade-in styles for section entrances (respect reduced motion)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Ensure the overall page is strongly image-forward and includes text overlays on images in Hero, Flavours cards, and Moments.",
+      "acceptanceCriteria": [
+        "Most sections are visually led by imagery rather than large blocks of text.",
+        "Slogans/headings are rendered as text overlays on images in the specified sections.",
+        "Text remains concise and does not dominate the page visually."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Tune hero layout to maintain image-forward balance (dominant imagery with readable overlay text) and ensure overlays remain legible across breakpoints."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+          "operation": "modify",
+          "description": "Ensure each flavour card renders overlay name/description on the image (with contrast support) and keeps text concise for an image-led feel."
+        },
+        {
+          "path": "frontend/src/components/marketing/sections/MomentsSection.tsx",
+          "operation": "modify",
+          "description": "Ensure overlay slogans sit on top of images with consistent typography and responsive legibility while keeping section copy concise."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Add required generated static image assets under frontend/public/assets/generated and reference them throughout the UI without backend image fetching.",
+      "acceptanceCriteria": [
+        "All newly generated images are stored in frontend/public/assets/generated and referenced by the UI.",
+        "The app renders correctly without external image URLs.",
+        "Hero/Flavours/Gallery/Moments/Trust sections display the corresponding images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/hero-background.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add generated image asset for Hero background (sunlit outdoor scene with bokeh and warm summer tones)."
+        },
+        {
+          "path": "frontend/public/assets/generated/bottle-hero.dim_1400x1800.png",
+          "operation": "create",
+          "description": "Add generated image asset for hero bottle product shot (photorealistic traditional Khari Soda-style glass bottle with condensation and fizz)."
+        },
+        {
+          "path": "frontend/public/assets/generated/bottle-closeup.dim_1600x1000.png",
+          "operation": "create",
+          "description": "Add generated image asset for About bottle close-up visual."
+        },
+        {
+          "path": "frontend/public/assets/generated/soda-pour.dim_1600x1000.png",
+          "operation": "create",
+          "description": "Add generated image asset for About soda pour action shot visual."
+        },
+        {
+          "path": "frontend/public/assets/generated/water-splash.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add generated image asset for Ingredients water splash visual."
+        },
+        {
+          "path": "frontend/public/assets/generated/salt-lemon.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add generated image asset for Ingredients salt and lemon close-up visual."
+        },
+        {
+          "path": "frontend/public/assets/generated/flavour-lemon.dim_800x1000.png",
+          "operation": "create",
+          "description": "Add generated image asset for Lemon Soda flavour card."
+        },
+        {
+          "path": "frontend/public/assets/generated/flavour-plain.dim_800x1000.png",
+          "operation": "create",
+          "description": "Add generated image asset for Plain Soda flavour card."
+        },
+        {
+          "path": "frontend/public/assets/generated/flavour-masala.dim_800x1000.png",
+          "operation": "create",
+          "description": "Add generated image asset for Masala Soda flavour card."
+        },
+        {
+          "path": "frontend/public/assets/generated/flavour-classic.dim_800x1000.png",
+          "operation": "create",
+          "description": "Add generated image asset for Classic Khari flavour card."
+        },
+        {
+          "path": "frontend/public/assets/generated/sunny-heat.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add generated image asset for Moments summer heat atmosphere."
+        },
+        {
+          "path": "frontend/public/assets/generated/outdoor-enjoyment.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add generated image asset for Moments outdoor enjoyment scene."
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-01.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add generated gallery image asset (angled bottle shot on outdoor table)."
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-02.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add generated gallery image asset (fizz close-up macro)."
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-03.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add generated gallery image asset (multiple bottles lineup with sunlight)."
+        },
+        {
+          "path": "frontend/public/assets/generated/quality-manufacturing.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add generated manufacturing/quality visual asset for Quality & Trust section."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-quality-checked.dim_256x256.png",
+          "operation": "create",
+          "description": "Add generated trust icon asset for Quality Checked badge."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-hygienic.dim_256x256.png",
+          "operation": "create",
+          "description": "Add generated trust icon asset for Hygienic Manufacturing badge."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-trusted-local.dim_256x256.png",
+          "operation": "create",
+          "description": "Add generated trust icon asset for Trusted Local Brand badge."
+        },
+        {
+          "path": "frontend/public/assets/generated/brand-bottle-icon.dim_256x256.png",
+          "operation": "create",
+          "description": "Add generated brand bottle icon asset for navbar and footer brand mark."
+        }
+      ]
+    }
+  ]
+}

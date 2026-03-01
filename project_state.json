@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a modern, image-forward (60% visuals / 40% text) Khari Soda beverage product marketing website with smooth scrolling, subtle animations, and continuous right-to-left image sliders across multiple sections (Hero, About, Flavours, Ingredients, Gallery, Moments, Reviews, Contact).",
+  "architectural_notes": [
+    "Site should be fully responsive (mobile/tablet/desktop) and image-forward (target ~60% visuals / 40% text).",
+    "Use sticky, semi-transparent navbar with blur-on-scroll and active link highlighting.",
+    "Use continuous RTL marquee/slider behavior for Flavours and Gallery sections; headings/slogans appear as overlays on images.",
+    "Include smooth scrolling and subtle animations across sections (e.g., fade-in, floating bubble/fizz effects in hero)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Hero background: sunlit outdoor scene with bokeh and warm summer tones (hero-background.dim_1920x1080.png)\n- Photorealistic traditional Khari Soda-style glass bottle with condensation and fizz, centered product shot (bottle-hero.dim_1400x1800.png)\n- Close-up macro of bottle glass texture with droplets and label area (bottle-closeup.dim_1600x1000.png)\n- Soda pour action shot with visible carbonation bubbles (soda-pour.dim_1600x1000.png)\n- Water splash macro with bright highlights (water-splash.dim_1600x900.png)\n- Salt crystals and sliced lemon close-up on a light surface (salt-lemon.dim_1600x900.png)\n- Flavour card image: lemon soda vibe with citrus and fizz (flavour-lemon.dim_800x1000.png)\n- Flavour card image: plain soda vibe with clean minimal fizz (flavour-plain.dim_800x1000.png)\n- Flavour card image: masala soda vibe with spices and fizz (flavour-masala.dim_800x1000.png)\n- Flavour card image: classic khari vibe with traditional Indian refreshment aesthetic (flavour-classic.dim_800x1000.png)\n- Moments image: summer heat atmosphere (sunny-heat.dim_1600x900.png)\n- Moments image: people outdoors enjoying a soda (outdoor-enjoyment.dim_1600x900.png)\n- Gallery image set: angled bottle shot on outdoor table (gallery-01.dim_1200x800.png)\n- Gallery image set: fizz close-up macro (gallery-02.dim_1200x800.png)\n- Gallery image set: multiple bottles lineup with sunlight (gallery-03.dim_1200x800.png)\n- Manufacturing/quality visual: clean beverage facility aesthetic (quality-manufacturing.dim_1600x900.png)\n- Icon set: quality certification badge (icon-quality-checked.dim_256x256.png)\n- Icon set: hygiene badge (icon-hygienic.dim_256x256.png)\n- Icon set: trusted local brand badge (icon-trusted-local.dim_256x256.png)\n- Brand mark: simple bottle icon in a flat, modern style (brand-bottle-icon.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-fully-responsive-khari-soda-product-marketing-website-implementing-the-provided-section-structure-and-navigation-anchors-navbar-home-about-flavours-ingredients-gallery-moments-reviews-contact-hero-about-flavours-rtl-slider-ingredients-moments-gallery-rtl-slider-customer-experiences-reviews-quality-trust-contact-cta-and-footer",
+      "title": "Create a single-page, fully responsive Khari Soda product marketing website implementing the provided section structure and navigation anchors: Navbar (Home, About, Flavours, Ingredients, Gallery, Moments, Reviews, Contact), Hero, About, Flavours (RTL slider), Ingredients, Moments, Gallery (RTL slider), Customer Experiences (Reviews), Quality & Trust, Contact/CTA, and Footer.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-sticky-navbar-with-the-specified-layout-and-behavior-left-aligned-brand-logo-bottle-icon-brand-name-right-aligned-nav-links-semi-transparent-background-blur-effect-on-scroll-active-link-highlighting-and-logo-slightly-larger-than-menu-text",
+      "title": "Implement the sticky navbar with the specified layout and behavior: left-aligned brand logo (bottle icon + brand name), right-aligned nav links, semi-transparent background, blur effect on scroll, active link highlighting, and logo slightly larger than menu text.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-hero-landing-section-as-a-full-viewport-image-dominant-layout-approx-65-image-35-text-featuring-a-full-screen-bottle-image-with-outdoor-background-styling-plus-animated-floating-fizz-bubble-effects-and-overlay-headline-text-and-ctas-pure-fizz-timeless-refreshment-description-paragraph-and-buttons-explore-flavours-and-view-gallery",
+      "title": "Build the Hero/Landing section as a full-viewport, image-dominant layout (approx. 65% image / 35% text) featuring a full-screen bottle image with outdoor background styling, plus animated floating fizz/bubble effects and overlay headline text and CTAs: “Pure Fizz. Timeless Refreshment.”, description paragraph, and buttons “Explore Flavours” and “View Gallery”.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-about-khari-soda-section-with-an-image-forward-layout-approx-55-image-45-text-including-two-visuals-bottle-close-up-and-soda-being-poured-the-provided-paragraph-and-the-three-key-points-traditional-indian-soda-instant-refreshment-crisp-and-fizzy-taste",
+      "title": "Implement the About Khari Soda section with an image-forward layout (approx. 55% image / 45% text) including two visuals (bottle close-up and soda being poured), the provided paragraph, and the three key points (Traditional Indian soda, Instant refreshment, Crisp and fizzy taste).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-flavours-section-as-a-continuous-right-to-left-rtl-auto-scrolling-image-card-slider-marquee-style-that-does-not-stop-showing-small-image-cards-with-slogans-labels-overlaid-on-the-images-for-lemon-soda-plain-soda-masala-soda-classic-khari-each-with-its-provided-short-description",
+      "title": "Create the Flavours section as a continuous, right-to-left (RTL) auto-scrolling image card slider (marquee style) that does not stop, showing small image cards with slogans/labels overlaid on the images for: Lemon Soda, Plain Soda, Masala Soda, Classic Khari, each with its provided short description.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-ingredients-purity-section-with-image-support-water-splash-and-salt-lemon-close-ups-the-provided-paragraph-an-ingredients-list-carbonated-water-salt-approved-flavouring-agents-and-the-tagline-simple-ingredients-powerful-refreshment-with-emphasis",
+      "title": "Implement the Ingredients & Purity section with image support (water splash and salt/lemon close-ups), the provided paragraph, an ingredients list (Carbonated Water, Salt, Approved Flavouring Agents), and the tagline “Simple Ingredients. Powerful Refreshment.” with emphasis.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-refreshment-moments-section-with-summer-outdoor-imagery-and-text-plus-multiple-image-overlays-reading-beat-the-heat-chill-instantly-refresh-your-mood",
+      "title": "Implement the Refreshment Moments section with summer/outdoor imagery and text, plus multiple image overlays reading: “Beat the Heat”, “Chill Instantly”, “Refresh Your Mood”.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-gallery-section-as-an-image-dominant-approx-80-image-20-text-continuous-right-to-left-rtl-image-slider-marquee-style-with-a-short-supporting-line-a-visual-journey-showcasing-the-freshness-and-appeal-of-khari-soda",
+      "title": "Create the Gallery section as an image-dominant (approx. 80% image / 20% text) continuous right-to-left (RTL) image slider (marquee style) with a short supporting line: “A visual journey showcasing the freshness and appeal of Khari Soda.”",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-customer-experiences-reviews-section-using-the-provided-customer-quotes-and-supporting-text-styled-to-match-the-site-and-maintain-the-target-content-ratio-approx-55-image-45-text",
+      "title": "Implement the Customer Experiences (Reviews) section using the provided customer quotes and supporting text, styled to match the site and maintain the target content ratio (approx. 55% image / 45% text).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-quality-trust-section-with-manufacturing-quality-visuals-and-the-trust-points-list-quality-checked-hygienic-manufacturing-trusted-local-brand-presented-as-icons-or-badges",
+      "title": "Implement the Quality & Trust section with manufacturing/quality visuals and the trust points list (Quality Checked, Hygienic Manufacturing, Trusted Local Brand) presented as icons or badges.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-contact-call-to-action-section-with-the-provided-business-distribution-copy-placeholders-for-address-phone-email-and-a-prominent-cta-button-labeled-bring-refreshment-to-your-area",
+      "title": "Implement the Contact & Call To Action section with the provided business/distribution copy, placeholders for Address/Phone/Email, and a prominent CTA button labeled “Bring Refreshment to Your Area”.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-footer-as-three-columns-1-logo-tagline-traditional-fizz-for-modern-taste-2-quick-links-privacy-policy-terms-conditions-3-social-media-icons-include-the-footer-bottom-line-2026-khari-soda-all-rights-reserved",
+      "title": "Implement the Footer as three columns: (1) logo + tagline “Traditional Fizz for Modern Taste”, (2) quick links + Privacy Policy + Terms & Conditions, (3) social media icons; include the footer bottom line “© 2026 Khari Soda. All Rights Reserved.”",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-provided-design-style-guide-consistently-across-the-site-primary-color-fresh-green-accent-lemon-yellow-poppins-or-montserrat-typography-rounded-buttons-with-soft-shadows-smooth-fade-animations-and-marquee-style-slider-animations-ensure-a-modern-refreshing-summer-focused-look",
+      "title": "Apply the provided design & style guide consistently across the site: primary color fresh green, accent lemon yellow, Poppins or Montserrat typography, rounded buttons with soft shadows, smooth fade animations, and marquee-style slider animations; ensure a modern, refreshing, summer-focused look.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-maintain-an-overall-layout-balance-that-is-strongly-image-forward-targeting-60-images-40-text-across-the-page-and-ensure-key-slogans-headings-appear-over-images-where-appropriate-especially-for-hero-flavours-cards-and-moments-overlays",
+      "title": "Maintain an overall layout balance that is strongly image-forward (targeting ~60% images / 40% text across the page), and ensure key slogans/headings appear over images where appropriate (especially for Hero, Flavours cards, and Moments overlays).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-and-reference-the-required-static-image-assets-under-frontend-public-assets-generated-and-use-them-throughout-the-site-for-hero-backgrounds-product-bottle-shots-flavour-cards-gallery-items-moments-imagery-and-trust-icons-do-not-fetch-images-from-the-backend",
+      "title": "Add and reference the required static image assets under frontend/public/assets/generated and use them throughout the site for hero/backgrounds, product bottle shots, flavour cards, gallery items, moments imagery, and trust icons; do not fetch images from the backend.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create the Khari Soda product website per provided prompt, including responsive layout, sticky navbar, all specified sections, and subtle animations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement continuous right-to-left (RTL) auto-scrolling image/card sliders with slogans/headings overlaid on images (Flavours + Gallery)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Apply the provided design/style guide (fresh green + lemon yellow palette, Poppins/Montserrat typography, rounded buttons, smooth fade/marquee animations)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Khari Soda",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

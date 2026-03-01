@@ -1,0 +1,122 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T09:34:14.958Z",
+  "summary": "Core single-page marketing layout and most sections were added (Hero, About, Flavours marquee, Ingredients, Moments, Gallery marquee, Reviews, Quality & Trust, Contact, Footer) with a sticky scroll-spy navbar and generated-asset references. However, several BuildRequest specifics are missing or diverge (footer content/year, footer quick links, missing section IDs for anchor navigation, reviews content/visuals, contact placeholders), and there are unrequested additions (backend actor stub, Internet Identity/auth actor hooks, caffeine.ai footer promotion).",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Single-page website implementing the provided section structure and navigation anchors (Navbar anchors for Home, About, Flavours, Ingredients, Gallery, Moments, Reviews, Contact; plus all listed sections on the page).",
+      "reason": "Quality & Trust section is present but lacks a section id, so it cannot be reached via an anchor; additionally the footer quick links do not include most required sections (though navbar does).",
+      "evidence": [
+        "frontend/src/components/marketing/sections/QualityTrustSection.tsx",
+        "frontend/src/components/marketing/Footer.tsx",
+        "frontend/src/components/marketing/Navbar.tsx"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Customer Experiences (Reviews) section using the provided customer quotes and supporting text, with at least one supporting visual element and target image/text ratio.",
+      "reason": "Reviews section contains three generic placeholder quotes and no supporting image/visual element beyond cards and icons; the BuildRequest called for the provided customer quotes and a supporting visual element.",
+      "evidence": [
+        "frontend/src/components/marketing/sections/ReviewsSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Contact section should include provided business/distribution copy and placeholders for Address/Phone/Email.",
+      "reason": "Contact details are filled with concrete values (e.g., Mumbai address, phone number, email) rather than placeholders; copy also differs from the requested “provided business/distribution copy” (exact provided text not shown in diff).",
+      "evidence": [
+        "frontend/src/components/marketing/sections/ContactSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Footer has three columns including quick links + Privacy Policy + Terms & Conditions, and footer bottom line “© 2026 Khari Soda. All Rights Reserved.”",
+      "reason": "Footer copyright line uses the current year dynamically (new Date().getFullYear()) instead of fixed “© 2026…”. Also quick links only include Home/About/Flavours/Contact, not the full set of site sections.",
+      "evidence": [
+        "frontend/src/components/marketing/Footer.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Apply typography (Poppins or Montserrat) loaded and applied sitewide; include smooth fade animations and marquee-style animations.",
+      "reason": "Components reference classes like \"fade-in\", \"fade-in-delay\", and \"marquee-rtl\", but no evidence is shown in the diff summary that these animations and the required fonts are actually defined/loaded globally (CSS not included in shown files).",
+      "evidence": [
+        "frontend/src/components/marketing/MarqueeRtl.tsx",
+        "frontend/src/components/marketing/sections/HeroSection.tsx",
+        "frontend/src/components/marketing/sections/AboutSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Add and reference required static image assets under frontend/public/assets/generated and use them throughout the site; do not fetch images from the backend.",
+      "reason": "UI references the expected /assets/generated/* paths, but the diff summary does not show the actual image files being added under frontend/public/assets/generated (assets may be in omitted files, so this cannot be confirmed from provided evidence).",
+      "evidence": [
+        "frontend/src/components/marketing/sections/HeroSection.tsx",
+        "frontend/src/components/marketing/sections/AboutSection.tsx",
+        "frontend/src/components/marketing/sections/IngredientsSection.tsx",
+        "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+        "frontend/src/components/marketing/sections/GallerySection.tsx",
+        "frontend/src/components/marketing/sections/MomentsSection.tsx",
+        "frontend/src/components/marketing/sections/QualityTrustSection.tsx",
+        "frontend/src/components/marketing/Footer.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added backend canister actor stub (backend/main.mo) despite requirement that the marketing site should not require backend changes.",
+      "reason": "BuildRequest explicitly states this marketing site should not require backend changes; adding a backend actor is unrequested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Internet Identity/authentication and actor-management hooks (useInternetIdentity/useActor) included for a static marketing site.",
+      "reason": "Non-goals include user accounts/authentication flows unless requested later; these hooks introduce auth/actor infrastructure not requested for this build.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Footer includes a promotional line/link: “Built with ❤️ using caffeine.ai”.",
+      "reason": "Not requested in footer requirements; footer content was specified and this adds extra user-facing text/link.",
+      "evidence": [
+        "frontend/src/components/marketing/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/marketing/Footer.tsx",
+    "frontend/src/components/marketing/MarketingPage.tsx",
+    "frontend/src/components/marketing/MarqueeRtl.tsx",
+    "frontend/src/components/marketing/Navbar.tsx",
+    "frontend/src/components/marketing/sections/AboutSection.tsx",
+    "frontend/src/components/marketing/sections/ContactSection.tsx",
+    "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+    "frontend/src/components/marketing/sections/GallerySection.tsx",
+    "frontend/src/components/marketing/sections/HeroSection.tsx",
+    "frontend/src/components/marketing/sections/IngredientsSection.tsx",
+    "frontend/src/components/marketing/sections/MomentsSection.tsx",
+    "frontend/src/components/marketing/sections/QualityTrustSection.tsx",
+    "frontend/src/components/marketing/sections/ReviewsSection.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePrefersReducedMotion.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useScrollSpy.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

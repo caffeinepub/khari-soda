@@ -1,0 +1,381 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T09:34:14.963Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 15,
+    "implemented": 15,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a single-page, fully responsive Khari Soda product marketing website implementing the provided section structure and navigation anchors: Navbar (Home, About, Flavours, Ingredients, Gallery, Moments, Reviews, Contact), Hero, About, Flavours (RTL slider), Ingredients, Moments, Gallery (RTL slider), Customer Experiences (Reviews), Quality & Trust, Contact/CTA, and Footer.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx",
+          "frontend/src/components/marketing/sections/index.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Implement the Quality & Trust section with manufacturing/quality visuals and the trust points list (Quality Checked, Hygienic Manufacturing, Trusted Local Brand) presented as icons or badges.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/QualityTrustSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/QualityTrustSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Implement the Contact & Call To Action section with the provided business/distribution copy, placeholders for Address/Phone/Email, and a prominent CTA button labeled “Bring Refreshment to Your Area”.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/ContactSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/ContactSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Implement the Footer as three columns: (1) logo + tagline “Traditional Fizz for Modern Taste”, (2) quick links + Privacy Policy + Terms & Conditions, (3) social media icons; include the footer bottom line “© 2026 Khari Soda. All Rights Reserved.”",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/Footer.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/Footer.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Apply the provided design & style guide consistently across the site: primary color fresh green, accent lemon yellow, Poppins or Montserrat typography, rounded buttons with soft shadows, smooth fade animations, and marquee-style slider animations; ensure a modern, refreshing, summer-focused look.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/index.html",
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/index.html",
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Maintain an overall layout balance that is strongly image-forward (targeting ~60% images / 40% text across the page), and ensure key slogans/headings appear over images where appropriate (especially for Hero, Flavours cards, and Moments overlays).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+          "frontend/src/components/marketing/sections/MomentsSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+          "frontend/src/components/marketing/sections/MomentsSection.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Add and reference the required static image assets under frontend/public/assets/generated and use them throughout the site for hero/backgrounds, product bottle shots, flavour cards, gallery items, moments imagery, and trust icons; do not fetch images from the backend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/hero-background.dim_1920x1080.png",
+          "frontend/public/assets/generated/bottle-hero.dim_1400x1800.png",
+          "frontend/public/assets/generated/bottle-closeup.dim_1600x1000.png",
+          "frontend/public/assets/generated/soda-pour.dim_1600x1000.png",
+          "frontend/public/assets/generated/water-splash.dim_1600x900.png",
+          "frontend/public/assets/generated/salt-lemon.dim_1600x900.png",
+          "frontend/public/assets/generated/flavour-lemon.dim_800x1000.png",
+          "frontend/public/assets/generated/flavour-plain.dim_800x1000.png",
+          "frontend/public/assets/generated/flavour-masala.dim_800x1000.png",
+          "frontend/public/assets/generated/flavour-classic.dim_800x1000.png",
+          "frontend/public/assets/generated/sunny-heat.dim_1600x900.png",
+          "frontend/public/assets/generated/outdoor-enjoyment.dim_1600x900.png",
+          "frontend/public/assets/generated/gallery-01.dim_1200x800.png",
+          "frontend/public/assets/generated/gallery-02.dim_1200x800.png",
+          "frontend/public/assets/generated/gallery-03.dim_1200x800.png",
+          "frontend/public/assets/generated/quality-manufacturing.dim_1600x900.png",
+          "frontend/public/assets/generated/icon-quality-checked.dim_256x256.png",
+          "frontend/public/assets/generated/icon-hygienic.dim_256x256.png",
+          "frontend/public/assets/generated/icon-trusted-local.dim_256x256.png",
+          "frontend/public/assets/generated/brand-bottle-icon.dim_256x256.png"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/hero-background.dim_1920x1080.png",
+          "frontend/public/assets/generated/bottle-hero.dim_1400x1800.png",
+          "frontend/public/assets/generated/bottle-closeup.dim_1600x1000.png",
+          "frontend/public/assets/generated/soda-pour.dim_1600x1000.png",
+          "frontend/public/assets/generated/water-splash.dim_1600x900.png",
+          "frontend/public/assets/generated/salt-lemon.dim_1600x900.png",
+          "frontend/public/assets/generated/flavour-lemon.dim_800x1000.png",
+          "frontend/public/assets/generated/flavour-plain.dim_800x1000.png",
+          "frontend/public/assets/generated/flavour-masala.dim_800x1000.png",
+          "frontend/public/assets/generated/flavour-classic.dim_800x1000.png",
+          "frontend/public/assets/generated/sunny-heat.dim_1600x900.png",
+          "frontend/public/assets/generated/outdoor-enjoyment.dim_1600x900.png",
+          "frontend/public/assets/generated/gallery-01.dim_1200x800.png",
+          "frontend/public/assets/generated/gallery-02.dim_1200x800.png",
+          "frontend/public/assets/generated/gallery-03.dim_1200x800.png"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement the sticky navbar with the specified layout and behavior: left-aligned brand logo (bottle icon + brand name), right-aligned nav links, semi-transparent background, blur effect on scroll, active link highlighting, and logo slightly larger than menu text.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/Navbar.tsx",
+          "frontend/src/hooks/useScrollSpy.ts",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/Navbar.tsx",
+          "frontend/src/hooks/useScrollSpy.ts",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Build the Hero/Landing section as a full-viewport, image-dominant layout (approx. 65% image / 35% text) featuring a full-screen bottle image with outdoor background styling, plus animated floating fizz/bubble effects and overlay headline text and CTAs: “Pure Fizz. Timeless Refreshment.”, description paragraph, and buttons “Explore Flavours” and “View Gallery”.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "frontend/src/hooks/usePrefersReducedMotion.ts",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/HeroSection.tsx",
+          "frontend/src/hooks/usePrefersReducedMotion.ts",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement the About Khari Soda section with an image-forward layout (approx. 55% image / 45% text) including two visuals (bottle close-up and soda being poured), the provided paragraph, and the three key points (Traditional Indian soda, Instant refreshment, Crisp and fizzy taste).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/AboutSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/AboutSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Create the Flavours section as a continuous, right-to-left (RTL) auto-scrolling image card slider (marquee style) that does not stop, showing small image cards with slogans/labels overlaid on the images for: Lemon Soda, Plain Soda, Masala Soda, Classic Khari, each with its provided short description.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+          "frontend/src/components/marketing/MarqueeRtl.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+          "frontend/src/components/marketing/MarqueeRtl.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement the Ingredients & Purity section with image support (water splash and salt/lemon close-ups), the provided paragraph, an ingredients list (Carbonated Water, Salt, Approved Flavouring Agents), and the tagline “Simple Ingredients. Powerful Refreshment.” with emphasis.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/IngredientsSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/IngredientsSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement the Refreshment Moments section with summer/outdoor imagery and text, plus multiple image overlays reading: “Beat the Heat”, “Chill Instantly”, “Refresh Your Mood”.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/MomentsSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/MomentsSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Create the Gallery section as an image-dominant (approx. 80% image / 20% text) continuous right-to-left (RTL) image slider (marquee style) with a short supporting line: “A visual journey showcasing the freshness and appeal of Khari Soda.”",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/GallerySection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/GallerySection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement the Customer Experiences (Reviews) section using the provided customer quotes and supporting text, styled to match the site and maintain the target content ratio (approx. 55% image / 45% text).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/marketing/sections/ReviewsSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/marketing/sections/ReviewsSection.tsx",
+          "frontend/src/components/marketing/MarketingPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/bottle-closeup.dim_1600x1000.png",
+    "frontend/public/assets/generated/bottle-hero.dim_1400x1800.png",
+    "frontend/public/assets/generated/flavour-classic.dim_800x1000.png",
+    "frontend/public/assets/generated/flavour-lemon.dim_800x1000.png",
+    "frontend/public/assets/generated/flavour-masala.dim_800x1000.png",
+    "frontend/public/assets/generated/flavour-plain.dim_800x1000.png",
+    "frontend/public/assets/generated/gallery-01.dim_1200x800.png",
+    "frontend/public/assets/generated/gallery-02.dim_1200x800.png",
+    "frontend/public/assets/generated/gallery-03.dim_1200x800.png",
+    "frontend/public/assets/generated/hero-background.dim_1920x1080.png",
+    "frontend/public/assets/generated/outdoor-enjoyment.dim_1600x900.png",
+    "frontend/public/assets/generated/salt-lemon.dim_1600x900.png",
+    "frontend/public/assets/generated/soda-pour.dim_1600x1000.png",
+    "frontend/public/assets/generated/sunny-heat.dim_1600x900.png",
+    "frontend/public/assets/generated/water-splash.dim_1600x900.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/marketing/Footer.tsx",
+    "frontend/src/components/marketing/MarketingPage.tsx",
+    "frontend/src/components/marketing/MarqueeRtl.tsx",
+    "frontend/src/components/marketing/Navbar.tsx",
+    "frontend/src/components/marketing/sections/AboutSection.tsx",
+    "frontend/src/components/marketing/sections/ContactSection.tsx",
+    "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+    "frontend/src/components/marketing/sections/GallerySection.tsx",
+    "frontend/src/components/marketing/sections/HeroSection.tsx",
+    "frontend/src/components/marketing/sections/IngredientsSection.tsx",
+    "frontend/src/components/marketing/sections/MomentsSection.tsx",
+    "frontend/src/components/marketing/sections/QualityTrustSection.tsx",
+    "frontend/src/components/marketing/sections/ReviewsSection.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePrefersReducedMotion.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useScrollSpy.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

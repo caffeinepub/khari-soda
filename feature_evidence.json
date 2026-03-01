@@ -1,0 +1,292 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-fully-responsive-khari-soda-product-marketing-website-implementing-the-provided-section-structure-and-navigation-anchors-navbar-home-about-flavours-ingredients-gallery-moments-reviews-contact-hero-about-flavours-rtl-slider-ingredients-moments-gallery-rtl-slider-customer-experiences-reviews-quality-trust-contact-cta-and-footer",
+      "featureTitle": "Create a single-page, fully responsive Khari Soda product marketing website implementing the provided section structure and navigation anchors: Navbar (Home, About, Flavours, Ingredients, Gallery, Moments, Reviews, Contact), Hero, About, Flavours (RTL slider), Ingredients, Moments, Gallery (RTL slider), Customer Experiences (Reviews), Quality & Trust, Contact/CTA, and Footer.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/marketing/MarketingPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-sticky-navbar-with-the-specified-layout-and-behavior-left-aligned-brand-logo-bottle-icon-brand-name-right-aligned-nav-links-semi-transparent-background-blur-effect-on-scroll-active-link-highlighting-and-logo-slightly-larger-than-menu-text",
+      "featureTitle": "Implement the sticky navbar with the specified layout and behavior: left-aligned brand logo (bottle icon + brand name), right-aligned nav links, semi-transparent background, blur effect on scroll, active link highlighting, and logo slightly larger than menu text.",
+      "files": [
+        "frontend/src/components/marketing/MarketingPage.tsx",
+        "frontend/src/components/marketing/Navbar.tsx",
+        "frontend/src/hooks/useScrollSpy.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-hero-landing-section-as-a-full-viewport-image-dominant-layout-approx-65-image-35-text-featuring-a-full-screen-bottle-image-with-outdoor-background-styling-plus-animated-floating-fizz-bubble-effects-and-overlay-headline-text-and-ctas-pure-fizz-timeless-refreshment-description-paragraph-and-buttons-explore-flavours-and-view-gallery",
+      "featureTitle": "Build the Hero/Landing section as a full-viewport, image-dominant layout (approx. 65% image / 35% text) featuring a full-screen bottle image with outdoor background styling, plus animated floating fizz/bubble effects and overlay headline text and CTAs: “Pure Fizz. Timeless Refreshment.”, description paragraph, and buttons “Explore Flavours” and “View Gallery”.",
+      "files": [
+        "frontend/src/components/marketing/sections/HeroSection.tsx",
+        "frontend/src/hooks/usePrefersReducedMotion.ts",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-about-khari-soda-section-with-an-image-forward-layout-approx-55-image-45-text-including-two-visuals-bottle-close-up-and-soda-being-poured-the-provided-paragraph-and-the-three-key-points-traditional-indian-soda-instant-refreshment-crisp-and-fizzy-taste",
+      "featureTitle": "Implement the About Khari Soda section with an image-forward layout (approx. 55% image / 45% text) including two visuals (bottle close-up and soda being poured), the provided paragraph, and the three key points (Traditional Indian soda, Instant refreshment, Crisp and fizzy taste).",
+      "files": [
+        "frontend/src/components/marketing/MarketingPage.tsx",
+        "frontend/src/components/marketing/sections/AboutSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-flavours-section-as-a-continuous-right-to-left-rtl-auto-scrolling-image-card-slider-marquee-style-that-does-not-stop-showing-small-image-cards-with-slogans-labels-overlaid-on-the-images-for-lemon-soda-plain-soda-masala-soda-classic-khari-each-with-its-provided-short-description",
+      "featureTitle": "Create the Flavours section as a continuous, right-to-left (RTL) auto-scrolling image card slider (marquee style) that does not stop, showing small image cards with slogans/labels overlaid on the images for: Lemon Soda, Plain Soda, Masala Soda, Classic Khari, each with its provided short description.",
+      "files": [
+        "frontend/src/components/marketing/MarqueeRtl.tsx",
+        "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-ingredients-purity-section-with-image-support-water-splash-and-salt-lemon-close-ups-the-provided-paragraph-an-ingredients-list-carbonated-water-salt-approved-flavouring-agents-and-the-tagline-simple-ingredients-powerful-refreshment-with-emphasis",
+      "featureTitle": "Implement the Ingredients & Purity section with image support (water splash and salt/lemon close-ups), the provided paragraph, an ingredients list (Carbonated Water, Salt, Approved Flavouring Agents), and the tagline “Simple Ingredients. Powerful Refreshment.” with emphasis.",
+      "files": [
+        "frontend/src/components/marketing/MarketingPage.tsx",
+        "frontend/src/components/marketing/sections/IngredientsSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-refreshment-moments-section-with-summer-outdoor-imagery-and-text-plus-multiple-image-overlays-reading-beat-the-heat-chill-instantly-refresh-your-mood",
+      "featureTitle": "Implement the Refreshment Moments section with summer/outdoor imagery and text, plus multiple image overlays reading: “Beat the Heat”, “Chill Instantly”, “Refresh Your Mood”.",
+      "files": [
+        "frontend/src/components/marketing/MarketingPage.tsx",
+        "frontend/src/components/marketing/sections/MomentsSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-gallery-section-as-an-image-dominant-approx-80-image-20-text-continuous-right-to-left-rtl-image-slider-marquee-style-with-a-short-supporting-line-a-visual-journey-showcasing-the-freshness-and-appeal-of-khari-soda",
+      "featureTitle": "Create the Gallery section as an image-dominant (approx. 80% image / 20% text) continuous right-to-left (RTL) image slider (marquee style) with a short supporting line: “A visual journey showcasing the freshness and appeal of Khari Soda.”",
+      "files": [
+        "frontend/src/components/marketing/MarketingPage.tsx",
+        "frontend/src/components/marketing/sections/GallerySection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-customer-experiences-reviews-section-using-the-provided-customer-quotes-and-supporting-text-styled-to-match-the-site-and-maintain-the-target-content-ratio-approx-55-image-45-text",
+      "featureTitle": "Implement the Customer Experiences (Reviews) section using the provided customer quotes and supporting text, styled to match the site and maintain the target content ratio (approx. 55% image / 45% text).",
+      "files": [
+        "frontend/src/components/marketing/MarketingPage.tsx",
+        "frontend/src/components/marketing/sections/ReviewsSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-quality-trust-section-with-manufacturing-quality-visuals-and-the-trust-points-list-quality-checked-hygienic-manufacturing-trusted-local-brand-presented-as-icons-or-badges",
+      "featureTitle": "Implement the Quality & Trust section with manufacturing/quality visuals and the trust points list (Quality Checked, Hygienic Manufacturing, Trusted Local Brand) presented as icons or badges.",
+      "files": [
+        "frontend/src/components/marketing/MarketingPage.tsx",
+        "frontend/src/components/marketing/sections/QualityTrustSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-contact-call-to-action-section-with-the-provided-business-distribution-copy-placeholders-for-address-phone-email-and-a-prominent-cta-button-labeled-bring-refreshment-to-your-area",
+      "featureTitle": "Implement the Contact & Call To Action section with the provided business/distribution copy, placeholders for Address/Phone/Email, and a prominent CTA button labeled “Bring Refreshment to Your Area”.",
+      "files": [
+        "frontend/src/components/marketing/MarketingPage.tsx",
+        "frontend/src/components/marketing/sections/ContactSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-footer-as-three-columns-1-logo-tagline-traditional-fizz-for-modern-taste-2-quick-links-privacy-policy-terms-conditions-3-social-media-icons-include-the-footer-bottom-line-2026-khari-soda-all-rights-reserved",
+      "featureTitle": "Implement the Footer as three columns: (1) logo + tagline “Traditional Fizz for Modern Taste”, (2) quick links + Privacy Policy + Terms & Conditions, (3) social media icons; include the footer bottom line “© 2026 Khari Soda. All Rights Reserved.”",
+      "files": [
+        "frontend/src/components/marketing/Footer.tsx",
+        "frontend/src/components/marketing/MarketingPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-the-provided-design-style-guide-consistently-across-the-site-primary-color-fresh-green-accent-lemon-yellow-poppins-or-montserrat-typography-rounded-buttons-with-soft-shadows-smooth-fade-animations-and-marquee-style-slider-animations-ensure-a-modern-refreshing-summer-focused-look",
+      "featureTitle": "Apply the provided design & style guide consistently across the site: primary color fresh green, accent lemon yellow, Poppins or Montserrat typography, rounded buttons with soft shadows, smooth fade animations, and marquee-style slider animations; ensure a modern, refreshing, summer-focused look.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-maintain-an-overall-layout-balance-that-is-strongly-image-forward-targeting-60-images-40-text-across-the-page-and-ensure-key-slogans-headings-appear-over-images-where-appropriate-especially-for-hero-flavours-cards-and-moments-overlays",
+      "featureTitle": "Maintain an overall layout balance that is strongly image-forward (targeting ~60% images / 40% text across the page), and ensure key slogans/headings appear over images where appropriate (especially for Hero, Flavours cards, and Moments overlays).",
+      "files": [
+        "frontend/src/components/marketing/sections/FlavoursSection.tsx",
+        "frontend/src/components/marketing/sections/HeroSection.tsx",
+        "frontend/src/components/marketing/sections/MomentsSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-and-reference-the-required-static-image-assets-under-frontend-public-assets-generated-and-use-them-throughout-the-site-for-hero-backgrounds-product-bottle-shots-flavour-cards-gallery-items-moments-imagery-and-trust-icons-do-not-fetch-images-from-the-backend",
+      "featureTitle": "Add and reference the required static image assets under frontend/public/assets/generated and use them throughout the site for hero/backgrounds, product bottle shots, flavour cards, gallery items, moments imagery, and trust icons; do not fetch images from the backend.",
+      "files": [],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
